@@ -31,12 +31,226 @@ function getMDXFiles(dir: string): string[] {
   return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx');
 }
 
+type TableAlignment = 'left' | 'center' | 'right';
+
+function splitTableRow(line: string): string[] {
+  let trimmed = line.trim();
+  if (trimmed.startsWith('|')) {
+    trimmed = trimmed.slice(1);
+  }
+  if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) {
+    trimmed = trimmed.slice(0, -1);
+  }
+
+  const cells: string[] = [];
+  let current = '';
+  let inCode = false;
+  let escaped = false;
+
+  for (let i = 0; i < trimmed.length; i++) {
+    const char = trimmed[i];
+
+    if (escaped) {
+      current += char === '|' ? '|' : `\\${char}`;
+      escaped = false;
+      continue;
+    }
+
+    if (char === '\\') {
+      escaped = true;
+      continue;
+    }
+
+    if (char === '`') {
+      inCode = !inCode;
+      current += char;
+      continue;
+    }
+
+    if (char === '|' && !inCode) {
+      cells.push(current.trim());
+      current = '';
+      continue;
+    }
+
+    current += char;
+  }
+
+  if (escaped) {
+    current += '\\';
+  }
+
+  cells.push(current.trim());
+  return cells;
+}
+
+function isTableSeparatorRow(line: string): boolean {
+  if (!line.includes('|') || !line.includes('-')) return false;
+  const cells = splitTableRow(line);
+  return cells.length > 0 && cells.every((cell) => /^:?-+:?$/.test(cell));
+}
+
+function getColumnAlignments(separatorLine: string): TableAlignment[] {
+  return splitTableRow(separatorLine).map((cell) => {
+    const startsWithColon = cell.startsWith(':');
+    const endsWithColon = cell.endsWith(':');
+    if (startsWithColon && endsWithColon) return 'center';
+    if (endsWithColon) return 'right';
+    return 'left';
+  });
+}
+
+function getAlignmentAttribute(alignment: TableAlignment): string {
+  if (alignment === 'center') return ' className="text-center"';
+  if (alignment === 'right') return ' className="text-right"';
+  return '';
+}
+
+function isCodeFence(line: string): boolean {
+  const trimmed = line.trim();
+  return trimmed.startsWith('```') || trimmed.startsWith('~~~');
+}
+
+function transformMarkdownTables(content: string): string {
+  const lines = content.split(/\r?\n/);
+  const result: string[] = [];
+  let inCodeBlock = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    if (isCodeFence(line)) {
+      inCodeBlock = !inCodeBlock;
+      result.push(line);
+      continue;
+    }
+
+    if (
+      !inCodeBlock &&
+      i + 1 < lines.length &&
+      line.includes('|') &&
+      isTableSeparatorRow(lines[i + 1])
+    ) {
+      const headerCells = splitTableRow(line);
+      const alignments = getColumnAlignments(lines[i + 1]);
+
+      if (headerCells.length > 0 && headerCells.length === alignments.length) {
+        const bodyRows: string[][] = [];
+        let nextIndex = i + 2;
+
+        while (
+          nextIndex < lines.length &&
+          lines[nextIndex].trim() !== '' &&
+          lines[nextIndex].includes('|') &&
+          !isCodeFence(lines[nextIndex])
+        ) {
+          const rowCells = splitTableRow(lines[nextIndex]);
+          const normalizedRow = headerCells.map((_, colIndex) => rowCells[colIndex] ?? '');
+          bodyRows.push(normalizedRow);
+          nextIndex++;
+        }
+
+        const headerHtml = headerCells
+          .map((cell, colIndex) => `<th${getAlignmentAttribute(alignments[colIndex])}>${cell}</th>`)
+          .join('\n');
+
+        const bodyHtml = bodyRows
+          .map((row) => {
+            const cellsHtml = row
+              .map((cell, colIndex) => `<td${getAlignmentAttribute(alignments[colIndex])}>${cell}</td>`)
+              .join('\n');
+            return `<tr>\n${cellsHtml}\n</tr>`;
+          })
+          .join('\n');
+
+        const tableParts = [
+          '<div className="markdown-table-wrapper">',
+          '<table>',
+          '<thead>',
+          '<tr>',
+          headerHtml,
+          '</tr>',
+          '</thead>',
+        ];
+
+        if (bodyRows.length > 0) {
+          tableParts.push('<tbody>', bodyHtml, '</tbody>');
+        }
+
+        tableParts.push('</table>', '</div>');
+
+        result.push(tableParts.join('\n'));
+        i = nextIndex - 1;
+        continue;
+      }
+    }
+
+    result.push(line);
+  }
+
+  return result.join('\n');
+}
+
+function isUnorderedListItem(line: string): boolean {
+  return /^\s*[-*]\s+/.test(line);
+}
+
+function transformMarkdownSources(content: string): string {
+  const lines = content.split(/\r?\n/);
+  const result: string[] = [];
+  let inCodeBlock = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    if (isCodeFence(line)) {
+      inCodeBlock = !inCodeBlock;
+      result.push(line);
+      continue;
+    }
+
+    if (!inCodeBlock && line.trim() === '**Fontes:**') {
+      let nextIndex = i + 1;
+      while (nextIndex < lines.length && lines[nextIndex].trim() === '') {
+        nextIndex++;
+      }
+
+      if (nextIndex < lines.length && isUnorderedListItem(lines[nextIndex])) {
+        const listLines: string[] = [];
+        while (nextIndex < lines.length && isUnorderedListItem(lines[nextIndex])) {
+          listLines.push(lines[nextIndex]);
+          nextIndex++;
+        }
+
+        result.push(
+          '<div className="markdown-sources">',
+          '',
+          line.trim(),
+          '',
+          ...listLines,
+          '',
+          '</div>'
+        );
+        i = nextIndex - 1;
+        continue;
+      }
+    }
+
+    result.push(line);
+  }
+
+  return result.join('\n');
+}
+
 export function transformMdxContent(content: string): string {
+  const contentWithTables = transformMarkdownTables(content);
+  const contentWithSources = transformMarkdownSources(contentWithTables);
+
   // Substitui as barras (/) pelo span com fonte Arial, ignorando:
   // 1. Tags HTML/Componentes JSX (<...>)
   // 2. Links Markdown ([...](...))
   // 3. URLs completas (http://... ou https://...)
-  return content.replace(
+  return contentWithSources.replace(
     /(<[^>]+>)|(\[[^\]]+\]\([^)]+\))|(https?:\/\/[^\s]+)|(\/)/g,
     (match, htmlTag, mdLink, url, slash) => {
       if (slash) {

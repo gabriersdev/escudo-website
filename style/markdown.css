@@ -112,3 +112,80 @@
 .markdown-content hr {
     color: #e5e7eb;
 }
+
+.markdown-content .markdown-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+}
+
+.markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.markdown-content thead {
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.markdown-content th {
+    color: #111827;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    vertical-align: top;
+}
+
+.markdown-content td {
+    color: #4b5563;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+.markdown-content tbody tr:first-child td {
+    border-top: none;
+}
+
+.markdown-content td strong,
+.markdown-content th strong {
+    color: #111827;
+}
+
+.markdown-content .markdown-sources > p {
+    color: #111827;
+    margin-bottom: 0.75rem;
+}
+
+.markdown-content .markdown-sources ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.markdown-content .markdown-sources li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.markdown-content .markdown-sources li::before {
+    content: "\2022";
+    flex-shrink: 0;
+}
+
+.markdown-content .markdown-sources li a {
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
+}

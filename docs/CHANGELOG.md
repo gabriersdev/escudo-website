@@ -1,5 +1,24 @@
 # Changelog
 
+## [Atualização Recente] - Padronização da Seção de Fontes dos Artigos
+
+### Adicionado
+- **Wrapper Automático de Fontes no Parser MDX (`libs/mdx.ts`)**: Adição de `transformMarkdownSources` em `transformMdxContent`, envolvendo automaticamente blocos `**Fontes:**` e suas listas em `<div className="markdown-sources">` sem exigir HTML manual nos arquivos `.mdx`.
+- **Truncamento em Linha Única para Fontes (`style/markdown.css`)**: Estilização dedicada para `.markdown-content .markdown-sources`, exibindo os links das fontes com marcador fixo e truncamento em 1 linha com reticências (`line-clamp: 1` e `text-overflow: ellipsis`).
+
+### Modificado
+- **Padronização Editorial das Fontes (`app/posts/*.mdx`)**: Uniformização dos 9 artigos com referências para o padrão `**Fontes:**` seguido por itens `- [Veículo - Título](url)`, removendo variações de rótulo (`Fontes:`, `**Fontes**:`, `Fontes para saber mais:`), estilos divergentes (ABNT em caixa alta, `Título (Veículo)`) e pontos finais sobressalentes.
+- **Documentação (`docs/BUSINESS-RULES.md`, `docs/ARCHITECTURE.md`)**: Registro oficial da regra editorial e do comportamento do parser MDX para a seção de fontes.
+
+## [Atualização Recente] - Suporte Nativo a Tabelas Markdown no Parser MDX
+
+### Adicionado
+- **Conversão de Tabelas no Parser MDX (`libs/mdx.ts`)**: Implementação de `transformMarkdownTables` dentro de `transformMdxContent`, convertendo tabelas escritas em Markdown puro diretamente para estrutura HTML semântica (`<div className="markdown-table-wrapper"><table>...</table></div>`) antes da compilação do AST pelo `next-mdx-remote`, sem dependência de plugins externos. Preserva formatação inline nas células (`**negrito**`, `` `código` ``, links), alinhamento de colunas (`:---`, `:---:`, `---:`) e ignora blocos de código cercados.
+- **Estilos Responsivos de Tabela (`style/markdown.css`)**: Adição de regras CSS sob `.markdown-content` para `.markdown-table-wrapper`, `table`, `thead`, `th`, `td` e `tbody`, com rolagem horizontal responsiva, cabeçalho destacado e bordas limpas alinhadas ao design system do portal.
+
+### Corrigido
+- **Renderização de Tabelas nos Artigos**: Corrige a exibição em texto bruto com pipes (`|`) nas tabelas comparativas dos artigos `valores-a-receber-como-consultar-e-evitar-golpes.mdx`, `como-bloquear-emprestimo-consignado-no-inss-e-contas-no-banco-central.mdx` e `limites-do-pix-como-configurar-e-se-proteger-de-golpes.mdx`.
+
 ## [Atualização Recente] - Geração de Templates HTML de Newsletter para os Novos Artigos
 
 ### Adicionado
