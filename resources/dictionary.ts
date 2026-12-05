@@ -4,6 +4,7 @@ export const dictionary = {
     about: "Sobre",
     authors: "Autores",
     collection: "Coleção",
+    gallery: "Galeria",
     subscribe: "Inscreva-se",
   },
   footer: {
@@ -25,6 +26,7 @@ export const dictionary = {
     signUp: "Inscreva-se agora e receba as novas postagens antes de todo mundo.",
     post: "publicação",
     posts: "publicações",
+    gallery: "Galeria",
   },
   postCard: {
     read: "ler",
@@ -82,6 +84,17 @@ export const dictionary = {
     postsFoundPlural: "{{count}} publicações encontradas",
     noPostsFound: "Nenhuma publicação encontrada",
     noPosts: "Nenhuma publicação encontrada para este tópico.",
+  },
+  notFound: {
+    metadataTitle: "404 - Página não encontrada",
+    metadataDescription: "A página que você procura não existe.",
+    title: "Cri... cri... ainda não há nada por aqui...",
+    error: "Erro #404",
+    possibility: "É possível que",
+    contentUnavailable: "o conteúdo que você procura não exista, ainda não esteja disponível",
+    contentMoved: "ou tenha sido movido sem o devido redirecionamento.",
+    continueExploring: "Enquanto isso, continue explorando o site",
+    latestPosts: "Alguns dos nossos últimos posts:",
   },
   privacy: {
     title: "Dados e Privacidade",

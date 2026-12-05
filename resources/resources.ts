@@ -12,6 +12,7 @@ const headerNavigation = [
   [dictionary.header.about, '/about'],
   [dictionary.header.authors, '/authors'],
   [dictionary.header.collection, '/collection'],
+  [dictionary.header.gallery, '/gallery'],
 ];
 
 const appConfigs = {

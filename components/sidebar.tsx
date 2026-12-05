@@ -56,7 +56,7 @@ function SidebarFeatures({features}: { features: NonNullable<SidebarProps['featu
             .map((feature, i) => (
               <div key={i} className="group cursor-pointer">
                 <Link href={`/${feature.slug}`}>
-                  <h4 className="font-bold font-inter text-md leading-snug mb-1 group-hover:text-blue-600 transition-colors">
+                  <h4 className="font-bold font-inter text-md leading-snug mb-1 group-hover:text-blue-600 transition-colors line-clamp-3">
                     {feature.title}
                   </h4>
                   <p className="text-sm text-gray-500 line-clamp-2 mb-2 leading-relaxed">
@@ -154,6 +154,25 @@ function SidebarResources() {
   )
 }
 
+function SidebarGallery({gallery}: { gallery: [] }) {
+  // if (topics.length === 0) return null;
+  
+  return (
+    <section>
+      <div>
+        <div className={"pb-2 mb-6 border-b border-gray-100"}>
+          <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide">
+            {dictionary.sidebar.gallery}
+          </h3>
+        </div>
+        <div className="space-y-3">
+        
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Sidebar({features = [], topics = [], author, hideAbout = false}: SidebarProps) {
   return (
     <aside className="w-full lg:w-80 flex-shrink-0 lg:pl-10 lg:border-l border-gray-100 mt-16 lg:mt-0 flex flex-col gap-12">
@@ -162,6 +181,7 @@ export function Sidebar({features = [], topics = [], author, hideAbout = false}:
       <SidebarFeatures features={features}/>
       <SidebarResources/>
       <SidebarTopics topics={topics}/>
+      <SidebarGallery gallery={[]}/>
     </aside>
   );
 }
