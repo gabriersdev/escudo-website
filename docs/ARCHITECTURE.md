@@ -5,7 +5,7 @@ O projeto utiliza Next.js com App Router. Os conteúdos das matérias são escri
 ## Fluxo de Renderização MDX
 1. Os arquivos de conteúdo (matérias) são armazenados em `app/posts/` com a extensão `.mdx`.
 2. O utilitário `libs/mdx.ts` utiliza o pacote `gray-matter` para extrair os meta-dados (*Frontmatter*) e o corpo do texto de cada arquivo.
-3. **Interceptação Pre-AST**: O texto bruto extraído é empurrado pela função `transformMdxContent`, encarregada de manipular e substituir estruturas cruciais do texto plano via Regex rigorosa sem colidir com componentes React ou URLs estritas do layout.
+3. **Interceptação Pre-AST**: O texto bruto extraído é empurrado pela função `transformMdxContent` (`libs/mdx.ts`), encarregada de converter tabelas Markdown nativas em estrutura HTML semântica (`<div className="markdown-table-wrapper"><table>...</table></div>`, preservando alinhamento de colunas, formatação inline e ignorando blocos de código), envolver blocos de referências iniciados por `**Fontes:**` em `<div className="markdown-sources">` (para estilização dedicada com `line-clamp: 1`) e substituir estruturas cruciais do texto plano (como barras `/`) sem colidir com componentes React, tags HTML ou URLs estritas do layout.
 4. A página de listagem `app/page.tsx` lê todos os posts, ordena-os por data e exibe resumos em componentes como `FeaturedPost` e `PostCard`.
 5. A página de leitura `app/[slug]/page.tsx` (assim como instâncias diretas de páginas institucionais com `MDXRemote`) faz o matching dinâmico, chamando a renderização segura do `next-mdx-remote` para compilar o conteúdo MDX formatado para HTML.
 
@@ -27,7 +27,7 @@ Seguindo o design limpo:
 - `share-button.tsx`: Botão de compartilhamento que utiliza Web Share API ou a área de transferência.
 
 ## Estilização
-Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza plugins externos como o `@tailwindcss/typography`. Em vez disso, a renderização do MDX é envelopada pela classe `markdown-content` em `app/[slug]/page.tsx`. Todas as definições de tipografia, espaçamento de parágrafos, cores de cabeçalhos, listas, imagens e blocos de código correspondentes a essa classe encontram-se estritamente definidas de forma manual no arquivo global `style/styles.css`, para manter um controle apurado do *design system*.
+Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza plugins externos como o `@tailwindcss/typography`. Em vez disso, a renderização do MDX é envelopada pela classe `markdown-content` em `app/[slug]/page.tsx`. Todas as definições de tipografia, espaçamento de parágrafos, cores de cabeçalhos, listas, tabelas responsivas, imagens e blocos de código correspondentes a essa classe encontram-se estritamente definidas de forma manual no arquivo global `style/markdown.css` (complementado por `style/styles.css`), para manter um controle apurado do *design system*.
 
 ## Pesquisa e Filtros (Modal de Busca)
 - `search-modal.tsx`: Componente utilizando a tag nativa `<dialog>` HTML5.
