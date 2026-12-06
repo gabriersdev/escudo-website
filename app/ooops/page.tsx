@@ -26,7 +26,6 @@ export default function RedirectNotFound() {
   const returnBlueInPosition = (elementSelf: number[], currentIndex: number) => {
     if (Math.floor(elementSelf.length / 2) <= blueVariations.length) {
       if (Math.ceil(elementSelf.length / 2) === currentIndex) return 0;
-      // if (Math.ceil(elementSelf.length / 2) < currentIndex) return exit - 1;
       return ((currentIndex - 1) > (blueVariations.length - 1) ? blueVariations.length - Math.abs(blueVariations.length - currentIndex + 1) : (currentIndex - 1));
     }
   }

@@ -165,8 +165,54 @@ function SidebarGallery({gallery}: { gallery: [] }) {
             {dictionary.sidebar.gallery}
           </h3>
         </div>
-        <div className="space-y-3">
         
+        <div className="space-y-4">
+          <div className="columns-2 gap-4">
+            
+            {/*TODO - implementar componente de preview de galeria - que exiba apenas 6 elementos, todos eles capas de um dos posts que nao importados via image grid em /app/posts/**.mdx. Precisa criar uma forma organizada de organizar (?) esses posts e depois exibir apenas as capas deles aqui. Em /gallery (precisa criar a página de acordo com as outras de /app/../page.tsx) e lá ter a capa dos posts e permitr a navegacao tal qual é possível através da página dos posts... */}
+            <img
+              alt=""
+              className="mb-4 w-full rounded-lg aspect-2/3 object-cover"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
+            />
+            <img
+              alt=""
+              className="mb-4 w-full rounded-lg aspect-square object-cover"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
+            />
+            <img
+              alt=""
+              className="mb-4 w-full rounded-lg aspect-2/3 object-cover"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
+            />
+            <img
+              alt=""
+              className="mb-4 w-full rounded-lg aspect-square object-cover"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
+            />
+            <img
+              alt=""
+              className="mb-4 w-full rounded-lg aspect-square object-cover"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
+            />
+            <img
+              alt=""
+              className="mb-4 w-full rounded-lg aspect-2/3 object-cover"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
+            />
+            
+            <div>
+              <Link
+                href="/gallery"
+                className="flex w-full min-w-0 max-w-full items-center justify-center rounded-md px-4 py-3 text-white bg-linear-to-t from-blue-600 to-blue-500 shadow-[inset_0px_1px_0px_0px_--theme(--color-white/.16)] hover:bg-size-[100%_150%] sm:mb-0 sm:w-auto"
+              >
+                <span className="block min-w-0 truncate">
+                  Conferir a Galeria
+                </span>
+              </Link>
+            </div>
+          
+          </div>
         </div>
       </div>
     </section>
