@@ -10,14 +10,14 @@ export function Footer() {
           <Link href={"/"} className="mb-4 md:mb-0">
             {appConfigs["app-name"]} &copy; {new Date().getFullYear()}
           </Link>
-          <div className="flex space-x-6 mb-4 md:mb-0 text-gray-500">
+          <div className="flex flex-wrap space-x-6 sm:space-y-0 space-y-3 mb-4 md:mb-0 text-gray-500">
             <Link href="/privacy" className="hover:text-blue-600 transition-colors">{dictionary.footer.dataAndPrivacy}</Link>
             <Link href="/about" className="hover:text-blue-600 transition-colors">{dictionary.footer.aboutUs}</Link>
             <Link href="/rss.xml" className="hover:text-blue-600 transition-colors">{dictionary.footer.rss}</Link>
           </div>
           <div>
             <Link
-              href={contacts.repo}
+              href={contacts.base}
               target={"_blank"}
               className="hover:text-blue-600 transition-colors"
               rel={"noopener noreferrer"}

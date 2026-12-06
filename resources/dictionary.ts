@@ -11,7 +11,7 @@ export const dictionary = {
     dataAndPrivacy: "Dados e privacidade",
     aboutUs: "Sobre nós",
     rss: "RSS",
-    poweredBy: "Baseado em Ghost. Desenvolvido em Next.js.",
+    poweredBy: "Baseado em Journal. Desenvolvido em Next.js.",
   },
   home: {
     moreIssues: "Outras postagens",

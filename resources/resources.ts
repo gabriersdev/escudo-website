@@ -3,6 +3,7 @@ const siteUrl = "https://escudo.sabara.app.br";
 const contacts = {
   "mail": "gabriel@lts.app.br",
   "repo": "https://github.com/gabriersdev/escudo-website",
+  "base": "https://github.com/tryghost/ghost",
 }
 
 import {dictionary} from "./dictionary";
