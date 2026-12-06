@@ -1,5 +1,6 @@
 import React from 'react';
 import {getPosts, getTopics} from '@/libs/mdx';
+import {getRandomGalleryCovers} from '@/libs/gallery';
 import Base from '../../../components/base';
 import {Sidebar} from '@/components/sidebar';
 import {PostCard} from '@/components/post-card';
@@ -32,6 +33,7 @@ export default async function TopicPage({params}: Props) {
   
   const allPosts = getPosts();
   const topics = getTopics();
+  const gallery = getRandomGalleryCovers(6);
   
   const posts = allPosts.filter(
     (post) => post.metadata.topic && slugify(post.metadata.topic) === targetSlug
@@ -79,7 +81,7 @@ export default async function TopicPage({params}: Props) {
         </div>
         
         {/* Right Sidebar */}
-        <Sidebar features={features} topics={topics}/>
+        <Sidebar features={features} topics={topics} gallery={gallery}/>
       
       </div>
     </Base>

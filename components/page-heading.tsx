@@ -19,6 +19,7 @@ const breadcrumbTranslations: Record<string, string> = {
   posts: 'Postagens',
   privacy: 'Privacidade',
   collection: 'Coleção',
+  gallery: 'Galeria',
   ooops: 'Erro #404'
 };
 

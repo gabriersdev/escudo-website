@@ -44,6 +44,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteUrl}/blog`,
       lastModified: lastModified,
     },
+    {
+      url: `${siteUrl}/gallery`,
+      lastModified: lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
     ...postsUrls,
   ];
 }

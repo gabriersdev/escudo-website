@@ -1,5 +1,20 @@
 # Changelog
 
+## [Atualização Recente] - Galeria de Publicações e Internacionalização da Sidebar
+
+### Adicionado
+- **Registro Estruturado de Galerias (`resources/gallery.ts`)**: Criação do catálogo tipado `galleryCollections` mapeando as 11 coleções visuais em `public/image-grid/` aos seus respectivos posts (`postSlug`), padrão de arquivos, intervalo de slides e `padLength`, junto ao utilitário `buildGallerySlideUrls`.
+- **Utilitário Server-side de Galeria (`libs/gallery.ts`)**: Implementação de `getGalleryEntries` e `getRandomGalleryCovers`, cruzando `galleryCollections` com `getPosts()` para herdar metadados e filtrar publicações futuras.
+- **Lightbox Compartilhado (`components/image-lightbox.tsx`)**: Extração do modal `<dialog>` de `components/image-grid.tsx` para um componente único reutilizado tanto pelos posts (`ImageGrid`) quanto pela página `/gallery` (`GalleryGrid`).
+- **Página da Galeria (`app/gallery/page.tsx`) e Grid (`components/gallery-grid.tsx`)**: Criação da rota `/gallery` exibindo as capas das publicações ordenadas por data de publicação (mais recentes primeiro), com suporte ao parâmetro `?post=<slug>` para abrir diretamente os slides via `ImageLightbox`.
+- **Sitemap (`app/sitemap.ts`)**: Inclusão da rota `/gallery` no mapa do site.
+
+### Modificado
+- **Sidebar (`components/sidebar.tsx` e `components/app-sidebar.tsx`)**: Substituição dos textos fixos de `SidebarResources` (`"Recursos"`) e `SidebarGallery` (`"Conferir a Galeria"`) por chaves de `resources/dictionary.ts`; implementação do preview da galeria com até 6 capas aleatórias no layout em `columns-2` redirecionando para `/gallery?post=<slug>` e suporte à prop `hideGallery`.
+- **Páginas com Sidebar (`app/authors/page.tsx`, `app/collection/page.tsx`, `app/author/[slug]/page.tsx`, `app/topic/[topic-name]/page.tsx`)**: Injeção das capas aleatórias da galeria via `getRandomGalleryCovers(6)`.
+- **Dicionário (`resources/dictionary.ts`)**: Adição das chaves `sidebar.resources`, `sidebar.checkGallery` e do bloco `gallery`.
+- **Documentação (`docs/ARCHITECTURE.md`, `docs/BUSINESS-RULES.md`)**: Documentação da arquitetura e regras de negócio da galeria e dos novos componentes.
+
 ## [Atualização Recente] - Padronização da Seção de Fontes dos Artigos
 
 ### Adicionado

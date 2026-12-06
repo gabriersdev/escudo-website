@@ -1,5 +1,6 @@
 import React from 'react';
 import {getPosts, getTopics} from '@/libs/mdx';
+import {getRandomGalleryCovers} from '@/libs/gallery';
 import Base from '@/components/base';
 import {Sidebar} from '@/components/sidebar';
 import {Metadata} from 'next';
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function CollectionPage() {
   const posts = getPosts();
   const topics = getTopics();
+  const gallery = getRandomGalleryCovers(6);
   
   const features = posts.slice(0, 4).map(p => ({
     title: p.metadata.title,
@@ -40,7 +42,7 @@ export default function CollectionPage() {
           </div>
         </div>
         
-        <Sidebar features={features} topics={topics}/>
+        <Sidebar features={features} topics={topics} gallery={gallery}/>
       </div>
     </Base>
   );

@@ -26,7 +26,9 @@ export const dictionary = {
     signUp: "Inscreva-se agora e receba as novas postagens antes de todo mundo.",
     post: "publicação",
     posts: "publicações",
+    resources: "Recursos",
     gallery: "Galeria",
+    checkGallery: "Conferir a Galeria",
   },
   postCard: {
     read: "ler",
@@ -130,5 +132,15 @@ export const dictionary = {
     errorMessage: "Ocorreu um erro ao cancelar a inscrição. Tente novamente.",
     emailRequired: "Por favor, informe seu e-mail.",
     emailInvalid: "Por favor, informe um e-mail válido.",
+  },
+  gallery: {
+    title: "Galeria",
+    description: "Explore as {{count}} publicações do projeto",
+    slideCountSingle: "{{count}} imagem",
+    slideCountPlural: "{{count}} imagens",
+    previousImage: "Imagem anterior",
+    nextImage: "Próxima imagem",
+    closeModal: "Fechar galeria",
+    empty: "Nenhuma publicação encontrada na galeria.",
   }
 };

@@ -6,12 +6,24 @@ import {appConfigs} from "@/resources/resources";
 import {dictionary} from "@/resources/dictionary";
 import Image from "next/image";
 import resourcesContent from "@/resources/resources-content";
+import type {GalleryPreviewItem} from "@/libs/gallery";
+
+const SIDEBAR_GALLERY_ASPECTS = [
+  "aspect-2/3",
+  "aspect-square",
+  "aspect-2/3",
+  "aspect-square",
+  "aspect-square",
+  "aspect-2/3",
+];
 
 type SidebarProps = {
   features?: { title: string; date: string; readTime: string; slug: string; description: string }[];
   topics?: { name: string; count: number }[];
+  gallery?: GalleryPreviewItem[];
   author?: { name: string; bio: string; avatar: string | null; slug: string };
   hideAbout?: boolean;
+  hideGallery?: boolean;
 };
 
 function SidebarAbout({author}: { author?: SidebarProps['author'] }) {
@@ -116,14 +128,13 @@ function SidebarTopics({topics}: { topics: NonNullable<SidebarProps['topics']> }
   );
 }
 
-// TODO - implementar obtenção das propriedades de dictionary.ts
 function SidebarResources() {
   return (
     <section>
       <div>
         <div className={"pb-2 mb-6 border-b border-gray-100"}>
           <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide">
-            Recursos
+            {dictionary.sidebar.resources}
           </h3>
         </div>
         <div className="space-y-3">
@@ -154,9 +165,11 @@ function SidebarResources() {
   )
 }
 
-function SidebarGallery({gallery}: { gallery: [] }) {
-  // if (topics.length === 0) return null;
-  
+function SidebarGallery({gallery}: { gallery: GalleryPreviewItem[] }) {
+  if (gallery.length === 0) return null;
+
+  const previewItems = gallery.slice(0, 6);
+
   return (
     <section>
       <div>
@@ -165,53 +178,37 @@ function SidebarGallery({gallery}: { gallery: [] }) {
             {dictionary.sidebar.gallery}
           </h3>
         </div>
-        
+
         <div className="space-y-4">
           <div className="columns-2 gap-4">
-            
-            {/*TODO - implementar componente de preview de galeria - que exiba apenas 6 elementos, todos eles capas de um dos posts que nao importados via image grid em /app/posts/**.mdx. Precisa criar uma forma organizada de organizar (?) esses posts e depois exibir apenas as capas deles aqui. Em /gallery (precisa criar a página de acordo com as outras de /app/../page.tsx) e lá ter a capa dos posts e permitr a navegacao tal qual é possível através da página dos posts... */}
-            <img
-              alt=""
-              className="mb-4 w-full rounded-lg aspect-2/3 object-cover"
-              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
-            />
-            <img
-              alt=""
-              className="mb-4 w-full rounded-lg aspect-square object-cover"
-              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
-            />
-            <img
-              alt=""
-              className="mb-4 w-full rounded-lg aspect-2/3 object-cover"
-              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
-            />
-            <img
-              alt=""
-              className="mb-4 w-full rounded-lg aspect-square object-cover"
-              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
-            />
-            <img
-              alt=""
-              className="mb-4 w-full rounded-lg aspect-square object-cover"
-              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
-            />
-            <img
-              alt=""
-              className="mb-4 w-full rounded-lg aspect-2/3 object-cover"
-              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606"
-            />
-            
+            {previewItems.map((item, index) => (
+              <Link
+                key={item.slug}
+                href={`/gallery?post=${encodeURIComponent(item.slug)}`}
+                title={item.title}
+                className="block break-inside-avoid"
+              >
+                <Image
+                  src={item.cover}
+                  alt={item.altContext || item.title}
+                  width={400}
+                  height={600}
+                  loading="lazy"
+                  className={`mb-4 w-full rounded-lg object-cover ${SIDEBAR_GALLERY_ASPECTS[index] ?? "aspect-square"}`}
+                />
+              </Link>
+            ))}
+
             <div>
               <Link
                 href="/gallery"
                 className="flex w-full min-w-0 max-w-full items-center justify-center rounded-md px-4 py-3 text-white bg-linear-to-t from-blue-600 to-blue-500 shadow-[inset_0px_1px_0px_0px_--theme(--color-white/.16)] hover:bg-size-[100%_150%] sm:mb-0 sm:w-auto"
               >
                 <span className="block min-w-0 truncate">
-                  Conferir a Galeria
+                  {dictionary.sidebar.checkGallery}
                 </span>
               </Link>
             </div>
-          
           </div>
         </div>
       </div>
@@ -219,15 +216,21 @@ function SidebarGallery({gallery}: { gallery: [] }) {
   );
 }
 
-export function Sidebar({features = [], topics = [], author, hideAbout = false}: SidebarProps) {
+export function Sidebar({
+  features = [],
+  topics = [],
+  gallery = [],
+  author,
+  hideAbout = false,
+  hideGallery = false,
+}: SidebarProps) {
   return (
     <aside className="w-full lg:w-80 flex-shrink-0 lg:pl-10 lg:border-l border-gray-100 mt-16 lg:mt-0 flex flex-col gap-12">
-      {!hideAbout && <SidebarAbout author={author}/>
-      }
+      {!hideAbout && <SidebarAbout author={author}/>}
       <SidebarFeatures features={features}/>
       <SidebarResources/>
       <SidebarTopics topics={topics}/>
-      <SidebarGallery gallery={[]}/>
+      {!hideGallery && <SidebarGallery gallery={gallery}/>}
     </aside>
   );
 }

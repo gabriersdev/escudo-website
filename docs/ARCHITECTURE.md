@@ -20,7 +20,10 @@ O projeto utiliza Next.js com App Router. Os conteúdos das matérias são escri
 Seguindo o design limpo:
 - `header.tsx`: Navegação principal.
 - `footer.tsx`: Rodapé.
-- `sidebar.tsx`: Coluna lateral da home com tópicos e posts em destaque.
+- `sidebar.tsx`: Coluna lateral com bloco institucional/autor, posts em destaque, recursos externos, tópicos e preview da galeria (com até 6 capas aleatórias).
+- `app-sidebar.tsx`: Server Component intermediário que coleta posts, tópicos e 6 capas aleatórias da galeria para alimentar o `Sidebar`.
+- `gallery-grid.tsx`: Componente *Client-side* (`"use client"`) da página `/gallery` que exibe as capas das publicações visuais, lê o parâmetro opcional `?post=<slug>` para abrir um item diretamente e reutiliza o componente `ImageLightbox`.
+- `image-lightbox.tsx`: Componente *Client-side* (`"use client"`) compartilhado entre `ImageGrid` (posts) e `GalleryGrid` (`/gallery`), responsável pelo modal nativo `<dialog>` com navegação por botões e teclado.
 - `featured-post.tsx`: Post grande da página inicial.
 - `post-card.tsx`: Lista de posts menores.
 - `newsletter.tsx`: Bloco de conversão de emails.
@@ -42,6 +45,11 @@ Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza pl
 - `libs/authors.ts`: Configuração centralizada dos autores.
 - `app/authors/page.tsx`: Página que lista todos os autores cadastrados.
 - `app/author/[slug]/page.tsx`: Rota dinâmica (Next.js 15+) que lista os posts específicos de um autor (ou colaborações em que o autor esteja listado no array gerado a partir dos múltiplos autores separados por vírgula). Reutiliza o componente `Sidebar`, porém injeta os dados do autor (foto, nome e bio) no lugar das informações gerais do "The Journal".
+
+## Galeria de Publicações Visuais
+- `resources/gallery.ts`: Registro centralizado e tipado (`galleryCollections`) que mapeia cada publicação (`postSlug`) para sua pasta de imagens em `public/image-grid/`, padrão de nome de arquivo (`fileName`), intervalo de slides (`range`), preenchimento opcional de zeros (`padLength`) e texto alternativo (`altContext`), fornecendo também o utilitário puro `buildGallerySlideUrls`.
+- `libs/gallery.ts`: Utilitário *Server-side* que cruza `galleryCollections` com `getPosts()` (garantindo vínculo apenas com publicações efetivamente publicadas e herdando metadados como título, data e tópico sem duplicação). Disponibiliza `getGalleryEntries` (com opção de embaralhamento) e `getRandomGalleryCovers` (para seleção aleatória de 6 capas na `Sidebar`).
+- `app/gallery/page.tsx`: Página dedicada da galeria que exibe as capas das publicações via `GalleryGrid` e oculta o preview redundante na `Sidebar` (`hideGallery={true}`). Ao clicar em uma capa (ou acessar `/gallery?post=<slug>` a partir da `Sidebar`), abre o componente compartilhado `ImageLightbox` em `<dialog>` nativo para navegação pelos slides da publicação via botões ou teclado (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `ArrowDown`, `Esc`).
 
 ## Centralização de Recursos (Single Source of Truth)
 - `resources/resources.ts`: Arquivo que atua como a única fonte da verdade para as configurações globais estáticas do sistema (nome do site, URLs, fuso horário, metadados de contato e configurações de formatação).
