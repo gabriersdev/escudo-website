@@ -1,5 +1,10 @@
 # Changelog
 
+## [Atualização Recente] - Reformulação da Política de Privacidade e Isenção de Responsabilidade
+
+### Modificado
+- **Política de Privacidade e Termos (`resources/privacy.mdx`)**: Reformulação do texto com tom mais leve para remover atribuições de culpa ao usuário, reforçar de forma explícita a ausência total de rastreabilidade na navegação (sem cookies, analytics, telemetria ou registro de uso) e esclarecer o caráter informativo do projeto e a não responsabilização por conteúdos publicados ou links externos.
+
 ## [Atualização Recente] - Galeria de Publicações e Internacionalização da Sidebar
 
 ### Adicionado
