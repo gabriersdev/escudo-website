@@ -5,7 +5,7 @@ O projeto utiliza Next.js com App Router. Os conteúdos das matérias são escri
 ## Fluxo de Renderização MDX
 1. Os arquivos de conteúdo (matérias) são armazenados em `app/posts/` com a extensão `.mdx`.
 2. O utilitário `libs/mdx.ts` utiliza o pacote `gray-matter` para extrair os meta-dados (*Frontmatter*) e o corpo do texto de cada arquivo.
-3. **Interceptação Pre-AST**: O texto bruto extraído é empurrado pela função `transformMdxContent`, encarregada de manipular e substituir estruturas cruciais do texto plano via Regex rigorosa sem colidir com componentes React ou URLs estritas do layout.
+3. **Interceptação Pre-AST**: O texto bruto extraído é empurrado pela função `transformMdxContent` (`libs/mdx.ts`), encarregada de converter tabelas Markdown nativas em estrutura HTML semântica (`<div className="markdown-table-wrapper"><table>...</table></div>`, preservando alinhamento de colunas, formatação inline e ignorando blocos de código), envolver blocos de referências iniciados por `**Fontes:**` em `<div className="markdown-sources">` (para estilização dedicada com `line-clamp: 1`) e substituir estruturas cruciais do texto plano (como barras `/`) sem colidir com componentes React, tags HTML ou URLs estritas do layout.
 4. A página de listagem `app/page.tsx` lê todos os posts, ordena-os por data e exibe resumos em componentes como `FeaturedPost` e `PostCard`.
 5. A página de leitura `app/[slug]/page.tsx` (assim como instâncias diretas de páginas institucionais com `MDXRemote`) faz o matching dinâmico, chamando a renderização segura do `next-mdx-remote` para compilar o conteúdo MDX formatado para HTML.
 
@@ -20,14 +20,18 @@ O projeto utiliza Next.js com App Router. Os conteúdos das matérias são escri
 Seguindo o design limpo:
 - `header.tsx`: Navegação principal.
 - `footer.tsx`: Rodapé.
-- `sidebar.tsx`: Coluna lateral da home com tópicos e posts em destaque.
+- `sidebar.tsx`: Coluna lateral com bloco institucional/autor, posts em destaque, recursos externos, tópicos e preview da galeria (com até 6 capas aleatórias).
+- `app-sidebar.tsx`: Server Component intermediário que coleta posts, tópicos e 6 capas aleatórias da galeria para alimentar o `Sidebar`.
+- `gallery-grid.tsx`: Componente *Client-side* (`"use client"`) da página `/gallery` que exibe as capas das publicações visuais, lê o parâmetro opcional `?post=<slug>` para abrir um item diretamente e reutiliza o componente `ImageLightbox`.
+- `image-lightbox.tsx`: Componente *Client-side* (`"use client"`) compartilhado entre `ImageGrid` (posts) e `GalleryGrid` (`/gallery`), responsável pelo modal nativo `<dialog>` com navegação por botões e teclado.
 - `featured-post.tsx`: Post grande da página inicial.
 - `post-card.tsx`: Lista de posts menores.
 - `newsletter.tsx`: Bloco de conversão de emails.
 - `share-button.tsx`: Botão de compartilhamento que utiliza Web Share API ou a área de transferência.
+- `temporary-display.tsx`: Componente *Client-side* (`"use client"`) que renderiza condicionalmente seus `children` dentro de uma janela temporal definida por `startsAt` (opcional) e `expiresAt` (nos formatos `YYYY-MM-DD HH:mm:ss` ou `YYYY-MM-DDTHH:mm:ss`), usando `moment` com locale `pt-br` e fuso configurado em `resources/resources.ts`.
 
 ## Estilização
-Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza plugins externos como o `@tailwindcss/typography`. Em vez disso, a renderização do MDX é envelopada pela classe `markdown-content` em `app/[slug]/page.tsx`. Todas as definições de tipografia, espaçamento de parágrafos, cores de cabeçalhos, listas, imagens e blocos de código correspondentes a essa classe encontram-se estritamente definidas de forma manual no arquivo global `style/styles.css`, para manter um controle apurado do *design system*.
+Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza plugins externos como o `@tailwindcss/typography`. Em vez disso, a renderização do MDX é envelopada pela classe `markdown-content` em `app/[slug]/page.tsx`. Todas as definições de tipografia, espaçamento de parágrafos, cores de cabeçalhos, listas, tabelas responsivas, imagens e blocos de código correspondentes a essa classe encontram-se estritamente definidas de forma manual no arquivo global `style/markdown.css` (complementado por `style/styles.css`), para manter um controle apurado do *design system*.
 
 ## Pesquisa e Filtros (Modal de Busca)
 - `search-modal.tsx`: Componente utilizando a tag nativa `<dialog>` HTML5.
@@ -42,6 +46,11 @@ Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza pl
 - `libs/authors.ts`: Configuração centralizada dos autores.
 - `app/authors/page.tsx`: Página que lista todos os autores cadastrados.
 - `app/author/[slug]/page.tsx`: Rota dinâmica (Next.js 15+) que lista os posts específicos de um autor (ou colaborações em que o autor esteja listado no array gerado a partir dos múltiplos autores separados por vírgula). Reutiliza o componente `Sidebar`, porém injeta os dados do autor (foto, nome e bio) no lugar das informações gerais do "The Journal".
+
+## Galeria de Publicações Visuais
+- `resources/gallery.ts`: Registro centralizado e tipado (`galleryCollections`) que mapeia cada publicação (`postSlug`) para sua pasta de imagens em `public/image-grid/`, padrão de nome de arquivo (`fileName`), intervalo de slides (`range`), preenchimento opcional de zeros (`padLength`) e texto alternativo (`altContext`), fornecendo também o utilitário puro `buildGallerySlideUrls`.
+- `libs/gallery.ts`: Utilitário *Server-side* que cruza `galleryCollections` com `getPosts()` (garantindo vínculo apenas com publicações efetivamente publicadas e herdando metadados como título, data e tópico sem duplicação). Disponibiliza `getGalleryEntries` (com opção de embaralhamento) e `getRandomGalleryCovers` (para seleção aleatória de 6 capas na `Sidebar`).
+- `app/gallery/page.tsx`: Página dedicada da galeria que exibe as capas das publicações via `GalleryGrid` e oculta o preview redundante na `Sidebar` (`hideGallery={true}`). Ao clicar em uma capa (ou acessar `/gallery?post=<slug>` a partir da `Sidebar`), abre o componente compartilhado `ImageLightbox` em `<dialog>` nativo para navegação pelos slides da publicação via botões ou teclado (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `ArrowDown`, `Esc`).
 
 ## Centralização de Recursos (Single Source of Truth)
 - `resources/resources.ts`: Arquivo que atua como a única fonte da verdade para as configurações globais estáticas do sistema (nome do site, URLs, fuso horário, metadados de contato e configurações de formatação).

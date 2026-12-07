@@ -34,6 +34,13 @@ O componente lateral (Sidebar) coleta a lista de tópicos dinamicamente:
 - A sessão "MORE ISSUES" carrega os posts restantes (excluindo o principal).
 - A sessão "Features" da barra lateral (Sidebar) apresenta no máximo os 4 posts mais recentes (excluindo o principal).
 
+## Galeria de Publicações Visuais
+- **Registro Estruturado**: As coleções visuais (carrosséis de imagens em `public/image-grid/`) DEVEM ser declaradas de forma estruturada em `resources/gallery.ts` vinculadas ao `postSlug` correspondente, evitando extração frágil diretamente do texto MDX.
+- **Vínculo com Publicações Ativas**: Apenas coleções cujo `postSlug` exista entre os posts publicados retornados por `getPosts()` (excluindo posts com data futura) são exibidas na galeria e no preview lateral.
+- **Capa da Publicação**: A capa exibida tanto no preview da `Sidebar` quanto na página `/gallery` é sempre a primeira imagem do intervalo (`range[0]`) da coleção.
+- **Preview na Sidebar**: Exibe até 6 capas selecionadas de forma aleatória em layout de duas colunas alternadas (`columns-2`); ao clicar em uma capa no preview lateral, o usuário é direcionado para `/gallery?post=<slug>`, abrindo diretamente os slides daquela publicação. Na página `/gallery`, o bloco de preview da `Sidebar` é ocultado (`hideGallery={true}`) para evitar redundância.
+- **Navegação em `/gallery`**: Exibe todas as capas ordenadas por data de publicação decrescente (mais recentes primeiro) e reutiliza o mesmo componente de visualização em `<dialog>` nativo (`ImageLightbox`) usado pelo `ImageGrid` dos posts, permitindo navegar por todos os slides da publicação via botões e setas do teclado.
+
 ## Busca Dinâmica e Navegação por Tópicos
 - **Slugificação de Tópicos**: Para garantir a correspondência precisa entre a URL e o conteúdo, tanto o parâmetro da rota de tópicos quanto o tópico do post são normalizados durante a filtragem (letras minúsculas e espaços convertidos em hífens).
 - **Exibição do Tópico**: Na página de listagem (`/topic/[topic-name]`), o sistema tenta resgatar a grafia e capitalização originais a partir da propriedade `topic` do primeiro post encontrado. Como plano de contingência (*fallback*), os hífens são convertidos em espaços com a primeira letra maiúscula.
@@ -48,6 +55,11 @@ O sistema mantém uma listagem XML padronizada de URLs dinamicamente atualizada 
 
 ## Formatação Visual dos Posts
 Todos os artigos escritos nos arquivos MDX utilizam o conjunto de regras globais definidas na classe `.markdown-content`. Novas postagens não exigem inclusão de classes embutidas em HTML, devendo utilizar puramente a notação padrão do Markdown (como `#` para títulos, `*` para listas, `> ` para citações, aspas tortas para código, etc), visto que o design system da página cuidará de estilizá-los perfeitamente no momento da renderização. Adicionalmente, caracteres estruturais isolados (como a barra `/`) recebem transformação pré-renderização inteligente via interceptador MDX (convertendo-se para Arial), não sendo necessária e, estritamente recomendada contra, nenhuma formatação `<span font...>` arbitrária direta no conteúdo.
+
+### Padronização da Seção de Fontes
+- **Rótulo**: Toda seção de referências ao final dos artigos DEVE usar exatamente o parágrafo em negrito `**Fontes:**`.
+- **Formato dos itens**: Cada item da lista não ordenada DEVE usar hífen (`-`) e seguir estritamente o padrão `[Veículo - Título](url)`, com capitalização natural do nome do veículo e sem ponto final após o link.
+- **Renderização visual**: O parser MDX (`transformMdxContent`) envolve automaticamente a seção `**Fontes:**` e sua lista em `<div className="markdown-sources">`, aplicando truncamento em uma única linha com reticências (`line-clamp: 1` e `text-overflow: ellipsis`) via `style/markdown.css`.
 
 ## Navegação e Compartilhamento de Posts
 - Ao final de cada leitura de post (`/[slug]`), o sistema exibe dinamicamente links para o "Post Anterior" (mais antigo cronologicamente) e "Próximo Post" (mais novo). Essa conta é feita com base na posição do post atual dentro do array gerado por `getPosts()`, que já vem ordenado descrescentemente por data.

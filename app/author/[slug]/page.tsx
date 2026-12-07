@@ -1,5 +1,6 @@
 import React from 'react';
 import {getPosts, getTopics} from '@/libs/mdx';
+import {getRandomGalleryCovers} from '@/libs/gallery';
 import Base from '@/components/base';
 import {Sidebar} from '@/components/sidebar';
 import {PostCard} from '@/components/post-card';
@@ -32,6 +33,7 @@ export default async function AuthorPage({params}: { params: Promise<{ slug: str
     return postAuthors.some(a => a === author.name || a.toUpperCase() === author.name.toUpperCase());
   });
   const topics = getTopics();
+  const gallery = getRandomGalleryCovers(6);
   
   const features = posts.slice(0, 4).map(p => ({
     title: p.metadata.title,
@@ -66,7 +68,7 @@ export default async function AuthorPage({params}: { params: Promise<{ slug: str
         </div>
         
         {/* Right Sidebar */}
-        <Sidebar features={features} topics={topics} author={author}/>
+        <Sidebar features={features} topics={topics} gallery={gallery} author={author}/>
       </div>
     </Base>
   );

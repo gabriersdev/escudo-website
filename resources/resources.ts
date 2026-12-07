@@ -3,15 +3,17 @@ const siteUrl = "https://escudo.sabara.app.br";
 const contacts = {
   "mail": "gabriel@lts.app.br",
   "repo": "https://github.com/gabriersdev/escudo-website",
+  "base": "https://github.com/tryghost/ghost",
 }
 
 import {dictionary} from "./dictionary";
 
 const headerNavigation = [
   [dictionary.header.home, '/'],
-  [dictionary.header.about, '/about'],
+  // [dictionary.header.about, '/about'],
   [dictionary.header.authors, '/authors'],
   [dictionary.header.collection, '/collection'],
+  [dictionary.header.gallery, '/gallery'],
 ];
 
 const appConfigs = {

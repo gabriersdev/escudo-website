@@ -1,5 +1,56 @@
 # Changelog
 
+## [Atualização Recente] - Componente de Exibição Temporária (`TemporaryDisplay`)
+
+### Adicionado
+- **Componente `TemporaryDisplay` (`components/temporary-display.tsx`)**: Novo componente reutilizável que exibe seus `children` dentro de uma janela temporal controlada por `startsAt` (opcional) e `expiresAt`, aceitando os formatos `YYYY-MM-DD HH:mm:ss` e `YYYY-MM-DDTHH:mm:ss` com `moment` (locale `pt-br` e `appConfigs.UTC`), além de exibir e ocultar automaticamente o conteúdo nas transições de horário com a página aberta.
+- **Documentação (`docs/ARCHITECTURE.md`)**: Registro do novo componente `temporary-display.tsx` na estrutura de componentes.
+
+## [Atualização Recente] - Efeito de Celebração sob Hover no Banner da Sidebar
+
+### Adicionado
+- **Banner Interativo da Sidebar (`components/sidebar.tsx`)**: Extração do componente `SidebarWrappedBanner` com carregamento sob demanda do GIF animado `/success-celebration.gif` no primeiro *hover*, sobrepondo todo o banner com `object-cover` e transição suave de opacidade via `next/image` (`unoptimized`).
+
+## [Atualização Recente] - Revisão Editorial das Páginas Sobre e Privacidade
+
+### Modificado
+- **Página Sobre (`resources/about.mdx`)**: Atualização do período do projeto (iniciado em junho de 2026 e em atividade desde então) e reescrita do texto em linguagem mais natural e direta, removendo jargões de edital acadêmico e repetições entre seções.
+- **Política de Privacidade e Termos (`resources/privacy.mdx`)**: Reformulação do texto com tom mais leve para remover atribuições de culpa ao usuário, reforçar de forma explícita a ausência total de rastreabilidade na navegação (sem cookies, analytics, telemetria ou registro de uso), detalhar o uso exclusivo do endereço de e-mail na newsletter, informar a hospedagem/deploy via Vercel e esclarecer o caráter informativo do projeto e a não responsabilização por conteúdos publicados ou links externos.
+
+## [Atualização Recente] - Galeria de Publicações e Internacionalização da Sidebar
+
+### Adicionado
+- **Registro Estruturado de Galerias (`resources/gallery.ts`)**: Criação do catálogo tipado `galleryCollections` mapeando as 11 coleções visuais em `public/image-grid/` aos seus respectivos posts (`postSlug`), padrão de arquivos, intervalo de slides e `padLength`, junto ao utilitário `buildGallerySlideUrls`.
+- **Utilitário Server-side de Galeria (`libs/gallery.ts`)**: Implementação de `getGalleryEntries` e `getRandomGalleryCovers`, cruzando `galleryCollections` com `getPosts()` para herdar metadados e filtrar publicações futuras.
+- **Lightbox Compartilhado (`components/image-lightbox.tsx`)**: Extração do modal `<dialog>` de `components/image-grid.tsx` para um componente único reutilizado tanto pelos posts (`ImageGrid`) quanto pela página `/gallery` (`GalleryGrid`).
+- **Página da Galeria (`app/gallery/page.tsx`) e Grid (`components/gallery-grid.tsx`)**: Criação da rota `/gallery` exibindo as capas das publicações ordenadas por data de publicação (mais recentes primeiro), com suporte ao parâmetro `?post=<slug>` para abrir diretamente os slides via `ImageLightbox`.
+- **Sitemap (`app/sitemap.ts`)**: Inclusão da rota `/gallery` no mapa do site.
+
+### Modificado
+- **Sidebar (`components/sidebar.tsx` e `components/app-sidebar.tsx`)**: Substituição dos textos fixos de `SidebarResources` (`"Recursos"`) e `SidebarGallery` (`"Conferir a Galeria"`) por chaves de `resources/dictionary.ts`; implementação do preview da galeria com até 6 capas aleatórias no layout em `columns-2` redirecionando para `/gallery?post=<slug>` e suporte à prop `hideGallery`.
+- **Páginas com Sidebar (`app/authors/page.tsx`, `app/collection/page.tsx`, `app/author/[slug]/page.tsx`, `app/topic/[topic-name]/page.tsx`)**: Injeção das capas aleatórias da galeria via `getRandomGalleryCovers(6)`.
+- **Dicionário (`resources/dictionary.ts`)**: Adição das chaves `sidebar.resources`, `sidebar.checkGallery` e do bloco `gallery`.
+- **Documentação (`docs/ARCHITECTURE.md`, `docs/BUSINESS-RULES.md`)**: Documentação da arquitetura e regras de negócio da galeria e dos novos componentes.
+
+## [Atualização Recente] - Padronização da Seção de Fontes dos Artigos
+
+### Adicionado
+- **Wrapper Automático de Fontes no Parser MDX (`libs/mdx.ts`)**: Adição de `transformMarkdownSources` em `transformMdxContent`, envolvendo automaticamente blocos `**Fontes:**` e suas listas em `<div className="markdown-sources">` sem exigir HTML manual nos arquivos `.mdx`.
+- **Truncamento em Linha Única para Fontes (`style/markdown.css`)**: Estilização dedicada para `.markdown-content .markdown-sources`, exibindo os links das fontes com marcador fixo e truncamento em 1 linha com reticências (`line-clamp: 1` e `text-overflow: ellipsis`).
+
+### Modificado
+- **Padronização Editorial das Fontes (`app/posts/*.mdx`)**: Uniformização dos 9 artigos com referências para o padrão `**Fontes:**` seguido por itens `- [Veículo - Título](url)`, removendo variações de rótulo (`Fontes:`, `**Fontes**:`, `Fontes para saber mais:`), estilos divergentes (ABNT em caixa alta, `Título (Veículo)`) e pontos finais sobressalentes.
+- **Documentação (`docs/BUSINESS-RULES.md`, `docs/ARCHITECTURE.md`)**: Registro oficial da regra editorial e do comportamento do parser MDX para a seção de fontes.
+
+## [Atualização Recente] - Suporte Nativo a Tabelas Markdown no Parser MDX
+
+### Adicionado
+- **Conversão de Tabelas no Parser MDX (`libs/mdx.ts`)**: Implementação de `transformMarkdownTables` dentro de `transformMdxContent`, convertendo tabelas escritas em Markdown puro diretamente para estrutura HTML semântica (`<div className="markdown-table-wrapper"><table>...</table></div>`) antes da compilação do AST pelo `next-mdx-remote`, sem dependência de plugins externos. Preserva formatação inline nas células (`**negrito**`, `` `código` ``, links), alinhamento de colunas (`:---`, `:---:`, `---:`) e ignora blocos de código cercados.
+- **Estilos Responsivos de Tabela (`style/markdown.css`)**: Adição de regras CSS sob `.markdown-content` para `.markdown-table-wrapper`, `table`, `thead`, `th`, `td` e `tbody`, com rolagem horizontal responsiva, cabeçalho destacado e bordas limpas alinhadas ao design system do portal.
+
+### Corrigido
+- **Renderização de Tabelas nos Artigos**: Corrige a exibição em texto bruto com pipes (`|`) nas tabelas comparativas dos artigos `valores-a-receber-como-consultar-e-evitar-golpes.mdx`, `como-bloquear-emprestimo-consignado-no-inss-e-contas-no-banco-central.mdx` e `limites-do-pix-como-configurar-e-se-proteger-de-golpes.mdx`.
+
 ## [Atualização Recente] - Geração de Templates HTML de Newsletter para os Novos Artigos
 
 ### Adicionado

@@ -1,17 +1,31 @@
 "use client";
 
+import {useState} from 'react';
 import Link from 'next/link';
 import {NewsletterForm} from './newsletter';
 import {appConfigs} from "@/resources/resources";
 import {dictionary} from "@/resources/dictionary";
 import Image from "next/image";
 import resourcesContent from "@/resources/resources-content";
+import type {GalleryPreviewItem} from "@/libs/gallery";
+import {TemporaryDisplay} from "@/components/temporary-display";
+
+const SIDEBAR_GALLERY_ASPECTS = [
+  "aspect-2/3",
+  "aspect-square",
+  "aspect-2/3",
+  "aspect-square",
+  "aspect-square",
+  "aspect-2/3",
+];
 
 type SidebarProps = {
   features?: { title: string; date: string; readTime: string; slug: string; description: string }[];
   topics?: { name: string; count: number }[];
+  gallery?: GalleryPreviewItem[];
   author?: { name: string; bio: string; avatar: string | null; slug: string };
   hideAbout?: boolean;
+  hideGallery?: boolean;
 };
 
 function SidebarAbout({author}: { author?: SidebarProps['author'] }) {
@@ -56,7 +70,7 @@ function SidebarFeatures({features}: { features: NonNullable<SidebarProps['featu
             .map((feature, i) => (
               <div key={i} className="group cursor-pointer">
                 <Link href={`/${feature.slug}`}>
-                  <h4 className="font-bold font-inter text-md leading-snug mb-1 group-hover:text-blue-600 transition-colors">
+                  <h4 className="font-bold font-inter text-md leading-snug mb-1 group-hover:text-blue-600 transition-colors line-clamp-3">
                     {feature.title}
                   </h4>
                   <p className="text-sm text-gray-500 line-clamp-2 mb-2 leading-relaxed">
@@ -116,14 +130,13 @@ function SidebarTopics({topics}: { topics: NonNullable<SidebarProps['topics']> }
   );
 }
 
-// TODO - implementar obtenção das propriedades de dictionary.ts
 function SidebarResources() {
   return (
     <section>
       <div>
         <div className={"pb-2 mb-6 border-b border-gray-100"}>
           <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide">
-            Recursos
+            {dictionary.sidebar.resources}
           </h3>
         </div>
         <div className="space-y-3">
@@ -154,14 +167,117 @@ function SidebarResources() {
   )
 }
 
-export function Sidebar({features = [], topics = [], author, hideAbout = false}: SidebarProps) {
+function SidebarGallery({gallery}: { gallery: GalleryPreviewItem[] }) {
+  if (gallery.length === 0) return null;
+  
+  const previewItems = gallery.slice(0, 6);
+  
   return (
-    <aside className="w-full lg:w-80 flex-shrink-0 lg:pl-10 lg:border-l border-gray-100 mt-16 lg:mt-0 flex flex-col gap-12">
-      {!hideAbout && <SidebarAbout author={author}/>
-      }
+    <section>
+      <div>
+        <div className={"pb-2 mb-6 border-b border-gray-100"}>
+          <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide">
+            {dictionary.sidebar.gallery}
+          </h3>
+        </div>
+        
+        <div className="space-y-4">
+          <div className="columns-2 gap-4">
+            {previewItems.map((item, index) => (
+              <Link
+                key={item.slug}
+                href={`/gallery?post=${encodeURIComponent(item.slug)}`}
+                title={item.title}
+                className="block break-inside-avoid"
+              >
+                <Image
+                  src={item.cover}
+                  alt={item.altContext || item.title}
+                  width={400}
+                  height={600}
+                  loading="lazy"
+                  className={`mb-4 w-full rounded-lg object-cover ${SIDEBAR_GALLERY_ASPECTS[index] ?? "aspect-square"}`}
+                />
+              </Link>
+            ))}
+            
+            <div>
+              <Link
+                href="/gallery"
+                className="flex w-full min-w-0 max-w-full items-center justify-center rounded-md px-4 py-3 text-white bg-linear-to-t from-blue-600 to-blue-500 shadow-[inset_0px_1px_0px_0px_--theme(--color-white/.16)] hover:bg-size-[100%_150%] sm:mb-0 sm:w-auto"
+              >
+                <span className="block min-w-0 truncate">
+                  {dictionary.sidebar.checkGallery}
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SidebarWrappedBanner() {
+  const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadCelebration, setShouldLoadCelebration] = useState(false);
+  
+  function handleMouseEnter() {
+    setShouldLoadCelebration(true);
+    setIsHovered(true);
+  }
+  
+  function handleMouseLeave() {
+    setIsHovered(false);
+  }
+  
+  return (
+    <TemporaryDisplay
+      startsAt="2026-12-15T00:00:00"
+      expiresAt="2027-01-15T23:59:59"
+    >
+    <Link
+      href={"/#0"}
+      className="relative overflow-hidden aspect-video rounded-lg bg-cover bg-no-repeat bg-center"
+      style={{backgroundImage: "url('/opengraph-wrapped.png')"}}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {shouldLoadCelebration && (
+        <Image
+          src="/success-celebration.gif"
+          alt=""
+          fill
+          unoptimized
+          sizes="(min-width: 1024px) 280px, 100vw"
+          aria-hidden="true"
+          className={`pointer-events-none select-none object-cover transition-opacity duration-300 ${
+            isHovered ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
+    </Link>
+    </TemporaryDisplay>
+  );
+}
+
+export function Sidebar({
+                          features = [],
+                          topics = [],
+                          gallery = [],
+                          author,
+                          hideAbout = false,
+                          hideGallery = false,
+                        }: SidebarProps) {
+  return (
+    <aside className="w-full lg:w-80 shrink-0 lg:pl-10 lg:border-l border-gray-100 mt-16 lg:mt-0 flex flex-col gap-12">
+      <SidebarWrappedBanner/>
+      
+      {!hideAbout && <SidebarAbout author={author}/>}
       <SidebarFeatures features={features}/>
       <SidebarResources/>
       <SidebarTopics topics={topics}/>
+      {!hideGallery && <SidebarGallery gallery={gallery}/>}
     </aside>
   );
 }

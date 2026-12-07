@@ -18,7 +18,9 @@ const breadcrumbTranslations: Record<string, string> = {
   author: 'Autor',
   posts: 'Postagens',
   privacy: 'Privacidade',
-  collection: 'Coleção'
+  collection: 'Coleção',
+  gallery: 'Galeria',
+  ooops: 'Erro #404'
 };
 
 export function PageHeading({title, description}: PageHeadingProps) {

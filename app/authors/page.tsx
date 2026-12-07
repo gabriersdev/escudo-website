@@ -1,5 +1,6 @@
 import React from 'react';
 import {getPosts, getTopics} from '@/libs/mdx';
+import {getRandomGalleryCovers} from '@/libs/gallery';
 import Base from '@/components/base';
 import {Sidebar} from '@/components/sidebar';
 import {Metadata} from 'next';
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function Authors() {
   const posts = getPosts();
   const topics = getTopics();
+  const gallery = getRandomGalleryCovers(6);
   
   const features = posts.slice(0, 4).map(p => ({
     title: p.metadata.title,
@@ -59,7 +61,7 @@ export default function Authors() {
           </div>
         </div>
         
-        <Sidebar hideAbout={true} features={features} topics={topics}/>
+        <Sidebar hideAbout={true} features={features} topics={topics} gallery={gallery}/>
       </div>
     </Base>
   );

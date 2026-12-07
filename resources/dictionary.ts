@@ -4,13 +4,14 @@ export const dictionary = {
     about: "Sobre",
     authors: "Autores",
     collection: "Coleção",
+    gallery: "Galeria",
     subscribe: "Inscreva-se",
   },
   footer: {
     dataAndPrivacy: "Dados e privacidade",
     aboutUs: "Sobre nós",
     rss: "RSS",
-    poweredBy: "Baseado em Ghost. Desenvolvido em Next.js.",
+    poweredBy: "Baseado em Journal. Desenvolvido em Next.js.",
   },
   home: {
     moreIssues: "Outras postagens",
@@ -25,6 +26,9 @@ export const dictionary = {
     signUp: "Inscreva-se agora e receba as novas postagens antes de todo mundo.",
     post: "publicação",
     posts: "publicações",
+    resources: "Recursos",
+    gallery: "Galeria",
+    checkGallery: "Conferir a Galeria",
   },
   postCard: {
     read: "ler",
@@ -83,6 +87,17 @@ export const dictionary = {
     noPostsFound: "Nenhuma publicação encontrada",
     noPosts: "Nenhuma publicação encontrada para este tópico.",
   },
+  notFound: {
+    metadataTitle: "404 - Página não encontrada",
+    metadataDescription: "A página que você procura não existe.",
+    title: "Cri... cri... ainda não há nada por aqui...",
+    error: "Erro #404",
+    possibility: "É possível que",
+    contentUnavailable: "o conteúdo que você procura não exista, ainda não esteja disponível",
+    contentMoved: "ou tenha sido movido sem o devido redirecionamento.",
+    continueExploring: "Enquanto isso, continue explorando o site",
+    latestPosts: "Alguns dos nossos últimos posts:",
+  },
   privacy: {
     title: "Dados e Privacidade",
     description: "Termos de serviço e política de privacidade.",
@@ -117,5 +132,15 @@ export const dictionary = {
     errorMessage: "Ocorreu um erro ao cancelar a inscrição. Tente novamente.",
     emailRequired: "Por favor, informe seu e-mail.",
     emailInvalid: "Por favor, informe um e-mail válido.",
+  },
+  gallery: {
+    title: "Galeria",
+    description: "Explore as {{count}} publicações do projeto",
+    slideCountSingle: "{{count}} imagem",
+    slideCountPlural: "{{count}} imagens",
+    previousImage: "Imagem anterior",
+    nextImage: "Próxima imagem",
+    closeModal: "Fechar galeria",
+    empty: "Nenhuma publicação encontrada na galeria.",
   }
 };
