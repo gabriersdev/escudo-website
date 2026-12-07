@@ -1,5 +1,6 @@
 "use client";
 
+import {useState} from 'react';
 import Link from 'next/link';
 import {NewsletterForm} from './newsletter';
 import {appConfigs} from "@/resources/resources";
@@ -7,6 +8,7 @@ import {dictionary} from "@/resources/dictionary";
 import Image from "next/image";
 import resourcesContent from "@/resources/resources-content";
 import type {GalleryPreviewItem} from "@/libs/gallery";
+import {TemporaryDisplay} from "@/components/temporary-display";
 
 const SIDEBAR_GALLERY_ASPECTS = [
   "aspect-2/3",
@@ -167,9 +169,9 @@ function SidebarResources() {
 
 function SidebarGallery({gallery}: { gallery: GalleryPreviewItem[] }) {
   if (gallery.length === 0) return null;
-
+  
   const previewItems = gallery.slice(0, 6);
-
+  
   return (
     <section>
       <div>
@@ -178,7 +180,7 @@ function SidebarGallery({gallery}: { gallery: GalleryPreviewItem[] }) {
             {dictionary.sidebar.gallery}
           </h3>
         </div>
-
+        
         <div className="space-y-4">
           <div className="columns-2 gap-4">
             {previewItems.map((item, index) => (
@@ -198,7 +200,7 @@ function SidebarGallery({gallery}: { gallery: GalleryPreviewItem[] }) {
                 />
               </Link>
             ))}
-
+            
             <div>
               <Link
                 href="/gallery"
@@ -216,16 +218,61 @@ function SidebarGallery({gallery}: { gallery: GalleryPreviewItem[] }) {
   );
 }
 
-export function Sidebar({
-  features = [],
-  topics = [],
-  gallery = [],
-  author,
-  hideAbout = false,
-  hideGallery = false,
-}: SidebarProps) {
+function SidebarWrappedBanner() {
+  const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadCelebration, setShouldLoadCelebration] = useState(false);
+  
+  function handleMouseEnter() {
+    setShouldLoadCelebration(true);
+    setIsHovered(true);
+  }
+  
+  function handleMouseLeave() {
+    setIsHovered(false);
+  }
+  
   return (
-    <aside className="w-full lg:w-80 flex-shrink-0 lg:pl-10 lg:border-l border-gray-100 mt-16 lg:mt-0 flex flex-col gap-12">
+    <TemporaryDisplay
+      startsAt="2026-12-15T00:00:00"
+      expiresAt="2027-01-15T23:59:59"
+    >
+    <Link
+      href={"/#0"}
+      className="relative overflow-hidden aspect-video rounded-lg bg-cover bg-no-repeat bg-center"
+      style={{backgroundImage: "url('/opengraph-wrapped.png')"}}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {shouldLoadCelebration && (
+        <Image
+          src="/success-celebration.gif"
+          alt=""
+          fill
+          unoptimized
+          sizes="(min-width: 1024px) 280px, 100vw"
+          aria-hidden="true"
+          className={`pointer-events-none select-none object-cover transition-opacity duration-300 ${
+            isHovered ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
+    </Link>
+    </TemporaryDisplay>
+  );
+}
+
+export function Sidebar({
+                          features = [],
+                          topics = [],
+                          gallery = [],
+                          author,
+                          hideAbout = false,
+                          hideGallery = false,
+                        }: SidebarProps) {
+  return (
+    <aside className="w-full lg:w-80 shrink-0 lg:pl-10 lg:border-l border-gray-100 mt-16 lg:mt-0 flex flex-col gap-12">
+      <SidebarWrappedBanner/>
+      
       {!hideAbout && <SidebarAbout author={author}/>}
       <SidebarFeatures features={features}/>
       <SidebarResources/>

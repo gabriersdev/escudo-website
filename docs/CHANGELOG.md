@@ -1,9 +1,21 @@
 # Changelog
 
-## [Atualização Recente] - Reformulação da Política de Privacidade e Isenção de Responsabilidade
+## [Atualização Recente] - Componente de Exibição Temporária (`TemporaryDisplay`)
+
+### Adicionado
+- **Componente `TemporaryDisplay` (`components/temporary-display.tsx`)**: Novo componente reutilizável que exibe seus `children` dentro de uma janela temporal controlada por `startsAt` (opcional) e `expiresAt`, aceitando os formatos `YYYY-MM-DD HH:mm:ss` e `YYYY-MM-DDTHH:mm:ss` com `moment` (locale `pt-br` e `appConfigs.UTC`), além de exibir e ocultar automaticamente o conteúdo nas transições de horário com a página aberta.
+- **Documentação (`docs/ARCHITECTURE.md`)**: Registro do novo componente `temporary-display.tsx` na estrutura de componentes.
+
+## [Atualização Recente] - Efeito de Celebração sob Hover no Banner da Sidebar
+
+### Adicionado
+- **Banner Interativo da Sidebar (`components/sidebar.tsx`)**: Extração do componente `SidebarWrappedBanner` com carregamento sob demanda do GIF animado `/success-celebration.gif` no primeiro *hover*, sobrepondo todo o banner com `object-cover` e transição suave de opacidade via `next/image` (`unoptimized`).
+
+## [Atualização Recente] - Revisão Editorial das Páginas Sobre e Privacidade
 
 ### Modificado
-- **Política de Privacidade e Termos (`resources/privacy.mdx`)**: Reformulação do texto com tom mais leve para remover atribuições de culpa ao usuário, reforçar de forma explícita a ausência total de rastreabilidade na navegação (sem cookies, analytics, telemetria ou registro de uso) e esclarecer o caráter informativo do projeto e a não responsabilização por conteúdos publicados ou links externos.
+- **Página Sobre (`resources/about.mdx`)**: Atualização do período do projeto (iniciado em junho de 2026 e em atividade desde então) e reescrita do texto em linguagem mais natural e direta, removendo jargões de edital acadêmico e repetições entre seções.
+- **Política de Privacidade e Termos (`resources/privacy.mdx`)**: Reformulação do texto com tom mais leve para remover atribuições de culpa ao usuário, reforçar de forma explícita a ausência total de rastreabilidade na navegação (sem cookies, analytics, telemetria ou registro de uso), detalhar o uso exclusivo do endereço de e-mail na newsletter, informar a hospedagem/deploy via Vercel e esclarecer o caráter informativo do projeto e a não responsabilização por conteúdos publicados ou links externos.
 
 ## [Atualização Recente] - Galeria de Publicações e Internacionalização da Sidebar
 

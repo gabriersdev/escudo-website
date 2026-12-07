@@ -28,6 +28,7 @@ Seguindo o design limpo:
 - `post-card.tsx`: Lista de posts menores.
 - `newsletter.tsx`: Bloco de conversão de emails.
 - `share-button.tsx`: Botão de compartilhamento que utiliza Web Share API ou a área de transferência.
+- `temporary-display.tsx`: Componente *Client-side* (`"use client"`) que renderiza condicionalmente seus `children` dentro de uma janela temporal definida por `startsAt` (opcional) e `expiresAt` (nos formatos `YYYY-MM-DD HH:mm:ss` ou `YYYY-MM-DDTHH:mm:ss`), usando `moment` com locale `pt-br` e fuso configurado em `resources/resources.ts`.
 
 ## Estilização
 Utilizamos TailwindCSS. A formatação visual dos conteúdos MDX não utiliza plugins externos como o `@tailwindcss/typography`. Em vez disso, a renderização do MDX é envelopada pela classe `markdown-content` em `app/[slug]/page.tsx`. Todas as definições de tipografia, espaçamento de parágrafos, cores de cabeçalhos, listas, tabelas responsivas, imagens e blocos de código correspondentes a essa classe encontram-se estritamente definidas de forma manual no arquivo global `style/markdown.css` (complementado por `style/styles.css`), para manter um controle apurado do *design system*.

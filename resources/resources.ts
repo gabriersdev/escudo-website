@@ -10,7 +10,7 @@ import {dictionary} from "./dictionary";
 
 const headerNavigation = [
   [dictionary.header.home, '/'],
-  [dictionary.header.about, '/about'],
+  // [dictionary.header.about, '/about'],
   [dictionary.header.authors, '/authors'],
   [dictionary.header.collection, '/collection'],
   [dictionary.header.gallery, '/gallery'],
