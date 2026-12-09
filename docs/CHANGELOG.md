@@ -1,5 +1,10 @@
 # Changelog
 
+## [Atualização Recente] - Correção de Frontmatter YAML em Post MDX
+
+### Corrigido
+- **Frontmatter do Post (`app/posts/o-que-voce-posta-pode-ser-usado-contra-voce.mdx`)**: Adição da aspa simples de abertura ausente no campo `description`, evitando erro de parse YAML (`YAMLException`) causado pelos dois-pontos no texto.
+
 ## [Atualização Recente] - Componente de Exibição Temporária (`TemporaryDisplay`)
 
 ### Adicionado
