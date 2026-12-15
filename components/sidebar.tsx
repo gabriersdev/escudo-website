@@ -237,7 +237,7 @@ function SidebarWrappedBanner() {
       expiresAt="2027-01-15T23:59:59"
     >
     <Link
-      href={"/#0"}
+      href={"2026.escudo.sabara.app.br"}
       className="relative overflow-hidden aspect-video rounded-lg bg-cover bg-no-repeat bg-center"
       style={{backgroundImage: "url('/opengraph-wrapped.png')"}}
       onMouseEnter={handleMouseEnter}
