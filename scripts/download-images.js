@@ -9,8 +9,12 @@ const __dirname = path.dirname(__filename);
 const postsDir = path.join(__dirname, '..', 'app', 'posts');
 const publicImgDir = path.join(__dirname, '..', 'public', 'image-grid');
 
-if (!fs.existsSync(publicImgDir)) {
-  fs.mkdirSync(publicImgDir, { recursive: true });
+function isProductionOrCiEnvironment() {
+  return (
+    process.env.NODE_ENV === 'production' ||
+    process.env.CI === 'true' ||
+    process.env.VERCEL === '1'
+  );
 }
 
 async function downloadImage(url, dest) {
@@ -92,11 +96,20 @@ async function processFile(filePath) {
 }
 
 async function main() {
+  if (isProductionOrCiEnvironment()) {
+    console.log('Skipping image download in production/CI environment.');
+    return;
+  }
+
+  if (!fs.existsSync(publicImgDir)) {
+    fs.mkdirSync(publicImgDir, { recursive: true });
+  }
+
   const files = fs.readdirSync(postsDir).filter(f => f.endsWith('.mdx'));
   for (const file of files) {
     await processFile(path.join(postsDir, file));
   }
-  console.log("Image download complete.");
+  console.log('Image download complete.');
 }
 
 main().catch(console.error);
