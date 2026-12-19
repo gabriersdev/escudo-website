@@ -1,5 +1,12 @@
 # Changelog
 
+## [Atualização Recente] - Isolamento do `semantic-release` no CI e Limpeza de Dependências
+
+### Modificado
+- **Dependências (`package.json` e `package-lock.json`)**: Removidos `semantic-release`, os plugins `@semantic-release/*` e `overrides.npm`, reduzindo as vulnerabilidades do `npm audit` de 17 para 2 moderadas (provenientes de `postcss-selector-parser` via `@tailwindcss/typography`).
+- **Workflow de Release (`.github/workflows/auto-version.yaml`)**: Removido o passo `npm ci` e migrada a execução para `npx --yes -p semantic-release -p @semantic-release/changelog semantic-release`.
+- **Documentação (`docs/AUTOMATIC-VERSIONING.md`)**: Atualizada para refletir o novo fluxo de release isolado no CI.
+
 ## [Atualização Recente] - Correção de Frontmatter YAML em Post MDX
 
 ### Corrigido
