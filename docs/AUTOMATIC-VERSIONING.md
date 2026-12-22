@@ -7,25 +7,22 @@ Este documento descreve o funcionamento do processo de versionamento automático
 O workflow configurado em [auto-version.yaml](../.github/workflows/auto-version.yaml) automatiza o processo de versionamento e criação de releases toda vez que um código é integrado à branch principal.
 
 ### Como funciona:
-- **Gatilho (Triggers):** O workflow é executado automaticamente em eventos de `push` para a branch `main`.
+- **Gatilho (Triggers):** O workflow é executado automaticamente em eventos de `push` para a branch `master`.
 - **Permissões (`permissions`):** O job necessita de permissões elevadas para poder criar tags, publicar releases e possivelmente interagir com pull requests e issues. No arquivo, estão configuradas:
   - `contents: write` (necessário para criar a tag git e a release).
   - `issues: write`
   - `pull-requests: write`
 - **Passos (Steps):**
   1. **Checkout:** Utiliza `actions/checkout@v4` com `fetch-depth: 0`. O `fetch-depth: 0` é essencial pois o semantic-release precisa de todo o histórico do Git (commits e tags anteriores) para conseguir analisar e definir a próxima versão corretamente.
-  2. **Setup Node:** Configura o ambiente com o Node.js versão 22.
-  3. **Instalação:** Executa `npm ci` para instalar as dependências do projeto.
-  4. **Execução:** Roda `npx semantic-release`. O script utiliza a variável de ambiente `GITHUB_TOKEN` injetada pelo GitHub Actions para autenticar as operações do bot na plataforma.
+  2. **Setup Node:** Configura o ambiente Node.js a partir da versão declarada em `engines.node` no `package.json` (`node-version-file: 'package.json'`).
+  3. **Execução:** Roda `npx --yes -p semantic-release -p @semantic-release/changelog semantic-release` diretamente no CI, sem manter `semantic-release` e seus plugins no `package.json` do projeto (evitando vulnerabilidades transitivas do pacote `npm` embutido em `@semantic-release/npm`). O script utiliza a variável de ambiente `GITHUB_TOKEN` injetada pelo GitHub Actions para autenticar as operações na plataforma.
 
 ## 2. O Arquivo de Apoio (`.releaserc`)
 
 O arquivo [.releaserc](../.releaserc) na raiz do projeto é responsável por definir o comportamento da ferramenta `semantic-release`.
 
 ### Configurações principais:
-- **`branches`**: Define em quais branches o semantic-release deve atuar e monitorar.
-  > [!WARNING]
-  > Atualmente o `.releaserc` está configurado para `["master"]`, porém o gatilho do GitHub Actions (`auto-version.yaml`) aponta para a branch `main`. **Para o processo funcionar, ambos devem apontar para a mesma branch** (recomenda-se alterar `"master"` para `"main"` no `.releaserc`).
+- **`branches`**: Define em quais branches o semantic-release deve atuar e monitorar (atualmente configurado como `["master"]`, alinhado ao gatilho do workflow `auto-version.yaml`).
 - **`tagFormat`**: Define o formato da tag Git gerada. Com `${version}`, as tags criadas seguirão apenas o formato numérico sem prefixo (ex: `1.0.0`). Caso quisesse usar um prefixo `v`, a configuração seria `v${version}`.
 - **`plugins`**: A lista de plugins determina os passos do pipeline executado pelo `semantic-release`:
   1. **`@semantic-release/commit-analyzer`**: Analisa as mensagens de commit (utilizando o padrão [Conventional Commits](https://www.conventionalcommits.org/)) para determinar qual será o impacto da próxima versão (`patch` para correções com `fix:`, `minor` para features com `feat:`, ou `major` para `BREAKING CHANGE`).
