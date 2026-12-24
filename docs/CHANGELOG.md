@@ -1,5 +1,11 @@
 # Changelog
 
+## [Atualização Recente] - Novo Artigo Institucional sobre a Campanha "Não seja a próxima vítima"
+
+### Adicionado
+- **Artigo Institucional (`app/posts/nao-seja-a-proxima-vitima-entenda-a-primeira-campanha-do-escudo.mdx`)**: Publicação editorial explicando a referência da novela *A Próxima Vítima* (1995) na primeira campanha do Projeto Escudo, com imagem OpenGraph `/opengraph-explicando-campanha.png` e carrossel em `ImageGrid` carregado de `public/image-grid/i.explicando-campanha`.
+- **Galeria (`resources/gallery.ts`)**: Registro da coleção `i.explicando-campanha` (7 slides) vinculada ao novo artigo.
+
 ## [Atualização Recente] - Isolamento do `semantic-release` no CI e Limpeza de Dependências
 
 ### Modificado

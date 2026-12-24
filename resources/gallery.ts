@@ -42,6 +42,14 @@ export const galleryCollections: GalleryCollection[] = [
     baseUrl: "https://media.githubusercontent.com/media/gabriersdev/escudo-archive/main/publications/i.eu-acho-chique",
   },
   {
+    postSlug: "nao-seja-a-proxima-vitima-entenda-a-primeira-campanha-do-escudo",
+    folder: "i.explicando-campanha",
+    fileName: "explicando-campanha-[].png",
+    range: [1, 7],
+    padLength: 2,
+    altContext: "Bastidores da campanha Não seja a próxima vítima do Projeto Escudo.",
+  },
+  {
     postSlug: "limites-do-pix-como-configurar-e-se-proteger-de-golpes",
     folder: "i.limites-pix",
     fileName: "limites-pix-[].png",
